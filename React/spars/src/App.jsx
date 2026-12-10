@@ -1,7 +1,4 @@
-import { useEffect, useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
+import { useEffect } from "react";
 import "./App.css";
 import {
   BrowserRouter,
@@ -9,6 +6,7 @@ import {
   Route,
   Link,
   useNavigate,
+  Outlet,
 } from "react-router-dom";
 
 function App() {
@@ -18,16 +16,48 @@ function App() {
       THE DUMB WAY TO NAVIGATE!
       */}
       <BrowserRouter>
-        <Link to="/">Home</Link> | <Link to="/Anusu/names">Names</Link>
-        {/* Doesn't have a loader. */}
+        <Header />
         <Routes>
-          <Route path="/" element={<Landing />}></Route>
-          <Route path="/Anusu/Names" element={<Names />}></Route>
-          <Route path="*" element={<ErrorPage />}></Route>
+          <Route path="/" element={<Layout />}>
+            <Route path="/" element={<Landing />}></Route>
+            <Route path="*" element={<ErrorPage />}></Route>
+            <Route path="/Anusu" element={<Layout />}>
+              <Route path="/Anusu/Names" element={<Names />} />
+              <Route path="/Anusu/ages" element={<Ages />} />
+              <Route path="/Anusu/day" element={<Day />} />
+            </Route>
+          </Route>
         </Routes>
       </BrowserRouter>
     </div>
   );
+}
+
+function Layout() {
+  return (
+    <div style={{ height: "100vh" }}>
+      <div style={{ height: "90vh" }}>
+        <Outlet />
+      </div>
+      Footer
+    </div>
+  );
+}
+function Header() {
+  return (
+    <div>
+      <Link to="/">Home</Link> | <Link to="/Anusu/names">Names</Link> |{" "}
+      <Link to="/Anusu/ages">Age</Link> | <Link to="/Anusu/day">Day</Link>
+      {/* Doesn't have a loader. */}
+    </div>
+  );
+}
+function Ages() {
+  return "21";
+}
+
+function Day() {
+  return <div>30th August 2026</div>;
 }
 
 function ErrorPage() {
